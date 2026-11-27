@@ -1,0 +1,12 @@
+Bước 1: Chẩn đoán nhanh lỗi của 3 câu chữ hiện tại
+1. Nút bấm chính (CTA) — "Gửi dữ liệu": Sử dụng từ ngữ kỹ thuật khô khan, 
+máy móc (giống biểu mẫu nhập liệu), không thể hiện rõ hành động đặt món hay số tiền khách hàng cần thanh toán.
+2. Nhắc ưu đãi phí ship — "Bạn chọn chưa đủ món nên không được giảm phí giao hàng!":
+Giọng văn đổ lỗi cho khách hàng ("chưa đủ món"), dùng dấu chấm than mang sắc thái gay gắt và không nêu rõ số tiền cụ thể 
+cần mua thêm để được hưởng ưu đãi.3. Báo ví không đủ tiền — "Lỗi 402: Payment_Declined. Giao dịch bị từ chối.": Dùng mã lỗi
+kỹ thuật khó hiểu (402, tiếng Anh), vi phạm nguyên tắc Heuristic #9 vì không giải thích nguyên nhân bằng ngôn ngữ tự nhiên và
+thiếu hướng dẫn hành động khắc phục (lối ra) cho người dùng.
+Bước 2: Viết lại 3 câu chữ mới (Microcopy) và đếm ký tự
+1. Nút bấm chính (CTA): Đặt đơn • 88.000đ (17 / 20 ký tự)
+2. Nhắc ưu đãi phí ship: Mua thêm 28.000đ để được giảm 15.000đ phí giao hàng (52 / 60 ký tự)
+3. Báo ví không đủ tiền: Số dư ví không đủ. Vui lòng nạp thêm hoặc đổi thanh toán (57 / 60 ký tự)

@@ -1,0 +1,56 @@
+Bước 1: Tính tiền (Ghi chú nghiệp vụ)
+Tiền món thực tế (sau khi loại Trà đá 5.000đ hết hàng và cập nhật giá Cơm gà):
+2 + 48.000đ  + 1 x 20.000đ = 96.000đ + 20.000đ = 116.000đ
+Điều kiện giảm phí giao hàng: Tiền món thực tế là 116.000đ >= 100.000đ nên đủ điều kiện giảm 15.000đ phí giao hàng.
+(Đặt lúc 14:00 là giờ thường nên không có phụ phí cao điểm)
+Phí giao hàng thực tế: 22.000đ - 15.000đ = 7.000đ
+Tổng thanh toán cuối cùng:
+116.000đ + 22.000đ  - 15.000đ = 123.000đ
+Bước 2: User Flow ngắn — Tính năng "Đặt lại đơn cũ" (5 ô, 1 hình thoi)
+[1. Màn hình Lịch sử đơn hàng: Bấm "Đặt lại đơn"]
+                         │
+                         ▼
+          < 2. Món còn hàng không? >
+            ├─── (Hết) ───► [3. Tự động loại món hết & tạo thông báo] ───┐
+            │                                                            │
+            └─── (Còn) ───► [4. Giữ món & cập nhật giá mới vào giỏ] ─────┤
+                                                                         ▼
+                                                       [5. Màn hình Xem lại giỏ]
+Bước 3: Wireframe Low-Fidelity — Màn hình "Xem lại giỏ" (Đen - Trắng - Xám)
++-------------------------------------------------------------------+
+|  [<]  XEM LẠI GIỎ HÀNG                                [?] Trợ giúp|  <- Header (#10)
++-------------------------------------------------------------------+
+|  [!] LƯU Ý CẬP NHẬT ĐƠN HÀNG                                     |  <- Banner cảnh báo (#1)
+|  Trà đá (x1) hiện đã hết hàng và đã được tự động gỡ khỏi giỏ.     |
++-------------------------------------------------------------------+
+|  DANH SÁCH MÓN ĐÃ CHỌN                                            |
+|                                                                   |
+|  [IMG]  Cơm gà (x2)                                   96.000đ     |
+|         Đơn giá: 45.000đ -> 48.000đ/phần (Quán cập nhật giá)  [i] |  <- Giá cũ/mới + Tooltip (#1, #10)
+|         --------------------------------------------------------- |
+|  [IMG]  Nước cam (x1)                                 20.000đ     |
+|         Đơn giá: 20.000đ/ly                                       |
++-------------------------------------------------------------------+
+|  CHI TIẾT THANH TOÁN (Đặt lúc 14:00 - Giờ thường)                 |
+|                                                                   |
+|  Tiền món (3 món)                                    116.000đ     |
+|  Phí giao hàng tiêu chuẩn                             22.000đ     |
+|  Giảm phí giao hàng (Đơn từ 100.000đ)                -15.000đ     |
+|  ---------------------------------------------------------------- |
+|  TỔNG THANH TOÁN                                     123.000đ     |
++-------------------------------------------------------------------+
+|                                                                   |
+|  +-------------------------------------------------------------+  |
+|  |                  Đặt đơn  •  123.000đ                       |  |  <- CTA cao >= 48dp
+|  +-------------------------------------------------------------+  |
++-------------------------------------------------------------------+
+
+
+Chú thích ứng dụng Heuristic trên Wireframe:
+Heuristic #1 (Hiển thị trạng thái hệ thống): Banner xám đậm ở đầu màn hình báo ngay việc gỡ Trà đá;
+dòng Cơm gà gạch/đối chiếu rõ giá cũ (45.000đ) sang giá mới (48.000đ); bảng chi tiết tách bạch 4 dòng
+tiền và cập nhật trực tiếp 123.000đ lên nút CTA.
+Heuristic #10 (Trợ giúp và tài liệu): Gắn biểu tượng giải thích [i] ngay cạnh dòng điều chỉnh giá Cơm 
+gà (giải thích chính sách giá từ quán) và nút [?] Trợ giúp ở góc phải thanh tiêu đề.
+Vùng chạm (Touch Target): Nút CTA ở đáy thiết kế tràn chiều ngang màn hình với chiều cao $\ge 48\text{dp}$
+giúp thao tác bằng ngón cái thuận tiện, tránh bấm nhầm.

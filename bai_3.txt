@@ -1,0 +1,58 @@
+Bước 1: Phân tích 4 tình huống kiểm thử
+  Tình huống A (Chấm 5 sao, không lý do, không nhận xét): Gửi được vì mức đánh giá từ 4–5 sao không bắt buộc chọn lý do và ô nhận xét là trường tùy chọn.
+  Tình huống B (Chấm 2 sao, chưa chọn lý do nào): Không gửi được vì quy tắc nghiệp vụ yêu cầu mức đánh giá từ 1–3 sao bắt buộc phải chọn ít nhất 1 lý do chưa hài lòng.
+  Tình huống C (Chấm 3 sao, chọn "Món nguội", nhận xét 215 ký tự): Không gửi được vì tuy đã chọn đủ lý do cho mức 3 sao, nội dung ô nhận xét 215 ký tự đã vượt quá giới hạn 200 ký tự cho phép (dư 15 ký tự).
+  Tình huống D (Mở lại đơn sau 49 giờ để đánh giá): Không gửi được vì đơn hàng đã vượt quá thời hạn 48 giờ kể từ lúc giao thành công nên hệ thống khóa quyền gửi đánh giá.
+Bước 2: User Flow ngắn — Tính năng "Đánh giá đơn hàng" (8 ô, 2 hình thoi)
+[1. Mở đánh giá sau khi nhận hàng] ──(Bấm Bỏ qua)──► [8. Về Trang chủ]
+                │                                           ▲
+                ▼                                           │ (Bấm Bỏ qua)
+      < 2. Đã quá 48 giờ? > ──(Có)──► [3. Báo hết hạn 48h] ─┤
+                │                                           │
+              (Không)                                       │
+                ▼                                           │
+[4. Chọn sao, lý do & nhập nhận xét] ───────────────────────┤
+                │                                           │
+                ▼                                           │
+< 5. Từ 1–3 sao mà chưa chọn lý do? > ──(Có)──► [6. Nhắc chọn lý do]
+                │                                    (Quay lại bước 4)
+              (Không)
+                ▼
+[7. Gửi đánh giá thành công] ───────────────────────────────┘
+
+Bước 3: Wireframe Low-Fidelity — Màn hình "Đánh giá" (Đen - Trắng - Xám)
++-------------------------------------------------------------------+
+|  [X]  ĐÁNH GIÁ ĐƠN HÀNG                                 [Bỏ qua]  |  <- Lối thoát (#3)
++-------------------------------------------------------------------+
+|  [IMG]  Cơm Gà Xối Mỡ - Chi nhánh Quận 1                          |
+|         Đã giao lúc 12:30 • Còn 47 giờ để đánh giá                |  <- Trạng thái hạn 48h
+|                                                                   |
+|                 Bạn thấy bữa ăn hôm nay thế nào?                  |
+|                                                                   |
+|                    [★]   [★]   [★]   [☆]   [☆]                    |  <- Chọn 3/5 sao
+|                         Bình thường (3/5)                         |
++-------------------------------------------------------------------+
+|  [!] Bạn chưa hài lòng điều gì? Hãy chọn ít nhất 1 lý do nhé:     |  <- Nhắc chọn lý do
+|                                                                   |
+|  [ Món nguội ]      [ Giao chậm ]      [ Thiếu món ]              |  <- Cụm tag lý do
+|  [ Đóng gói chưa tốt ]                 [ Lý do khác ]             |     (hiện khi 1–3 sao)
++-------------------------------------------------------------------+
+|  NHẬN XÉT THÊM (Không bắt buộc)                                   |
+|  +-------------------------------------------------------------+  |
+|  | Chia sẻ thêm trải nghiệm của bạn về món ăn...               |  |  <- Ô nhập văn bản
+|  |                                                             |  |
+|  |                                                     0/200   |  <- Bộ đếm phòng lỗi (#5)
+|  +-------------------------------------------------------------+  |
++-------------------------------------------------------------------+
+|                                                                   |
+|  +-------------------------------------------------------------+  |
+|  |                       Gửi đánh giá                          |  |  <- CTA >= 48 x 48 dp
+|  +-------------------------------------------------------------+  |
++-------------------------------------------------------------------+
+Microcopy nhắc chọn lý do (khi chấm 1–3 sao mà chưa chọn tag):
+Câu nhắc: Vui lòng chọn ít nhất 1 lý do chưa hài lòng để gửi (49 / 60 ký tự)
+Kiểm tra đếm ký tự: Vui (3) +   (1) + lòng (4) +   (1) + chọn (4) +   (1) + ít (2) +   (1) + nhất (4) +   (1) + 1 (1) +   (1) + lý (2) +   (1) + do (2) +   (1) + chưa (4) +   (1) + hài (3) +   (1) + lòng (4) +   (1) + để (2) +   (1) + gửi (3) = 49 ký tự ($\le 60$).
+hú thích ứng dụng Heuristic trên Wireframe:
+Heuristic #3 (Quyền tự do và kiểm soát): Nút [Bỏ qua] đặt cố định ở góc trên bên phải giúp khách thoát về Trang chủ ngay lập tức mà không bị ép buộc.
+Heuristic #5 (Phòng ngừa lỗi): Hiển thị bộ đếm 0/200 trực tiếp trong khung nhận xét và chặn ký tự thứ 201 để tránh vượt hạn mức; cụm lý do chỉ bung ra khi chọn 1–3 sao giúp giao diện gọn gàng khi khách chấm 4–5 sao.
+Heuristic #9 (Thông báo lỗi thân thiện): Khi thiếu lý do ở mức 1–3 sao, dòng nhắc bằng tiếng Việt tự nhiên nêu rõ nguyên nhân và cách khắc phục ngay tại vùng chọn tag.
